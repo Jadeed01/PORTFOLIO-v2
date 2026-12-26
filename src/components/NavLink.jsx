@@ -3,7 +3,12 @@ import { MdClose } from 'react-icons/md';
 import { FaGithub, FaLinkedin, FaTwitter, FaInstagram } from 'react-icons/fa';
 import { AnimatePresence, motion } from 'framer-motion';
 
-const LINKS = ['Home', 'About', 'Services', 'Portfolio'];
+const LINKS = [
+  { label: 'Home', id: 'hero' },
+  { label: 'About', id: 'about' },
+  { label: 'Services', id: 'services' },
+  { label: 'Portfolio', id: 'portfolio' },
+];
 
 const SOCIALS = [
   { label: 'GitHub', url: 'https://github.com/Jadeed01', icon: FaGithub },
@@ -11,6 +16,8 @@ const SOCIALS = [
   { label: 'X', url: 'https://x.com/jadeed04', icon: FaTwitter },
   { label: 'Instagram', url: 'https://instagram.com/jadeed_012', icon: FaInstagram },
 ];
+
+const BTN = 'min-h-[48px] px-6 rounded-lg border border-accent bg-accent text-bg font-bold text-[15px] flex items-center gap-2';
 
 export default function NavLink() {
   const [open, setOpen] = useState(false);
@@ -23,16 +30,12 @@ export default function NavLink() {
 
   return (
     <>
-      <nav
-        id="nav"
-        className="fixed top-0 left-0 z-50 w-full bg-bg/90 backdrop-blur border-b border-border"
-        aria-label="Main navigation"
-      >
-        <div className="max-w-7xl mx-auto px-5 md:px-10">
+      <nav id="nav" className="fixed top-0 left-0 z-50 w-full bg-bg/80 backdrop-blur-md border-b border-border" aria-label="Main navigation">
+        <div className="container">
           <div className="flex h-16 items-center justify-between">
             <a
               href="#"
-              className="font-bold text-[22px] text-text"
+              className="font-black text-[22px] text-text"
               onClick={(e) => {
                 e.preventDefault();
                 scrollTo('hero');
@@ -42,14 +45,14 @@ export default function NavLink() {
             </a>
 
             <div className="hidden md:flex items-center gap-[26px]">
-              {LINKS.map((label) => (
+              {LINKS.map(({ label, id }) => (
                 <a
                   key={label}
-                  href={`#${label.toLowerCase()}`}
-                  className="text-sm text-muted hover:text-text transition-colors"
+                  href={`#${id}`}
+                  className="text-[15px] text-muted hover:text-text transition-colors"
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollTo(label.toLowerCase());
+                    scrollTo(id);
                   }}
                 >
                   {label}
@@ -57,7 +60,7 @@ export default function NavLink() {
               ))}
               <a
                 href="#contact"
-                className="min-h-[48px] px-4 rounded-lg border border-accent bg-accent text-bg font-bold text-[15px]"
+                className={BTN}
                 onClick={(e) => {
                   e.preventDefault();
                   scrollTo('contact');
@@ -94,28 +97,28 @@ export default function NavLink() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="md:hidden absolute top-16 left-0 w-full border-b border-border bg-bg pb-6"
+              className="md:hidden absolute top-16 left-0 w-full border-b border-border bg-bg/90 backdrop-blur-md"
             >
-              <div className="max-w-7xl mx-auto px-5 py-4 space-y-3">
+              <div className="container py-6">
                 <div className="grid grid-cols-2 gap-3">
-                  {LINKS.map((label) => (
+                  {LINKS.map(({ label, id }) => (
                     <button
                       key={label}
-                      className="min-h-[44px] rounded-lg border border-input px-3 text-left text-sm text-muted hover:text-text hover:border-accent transition-colors"
-                      onClick={() => scrollTo(label.toLowerCase())}
+                      className="min-h-[44px] rounded-lg border border-input px-3 text-left text-[14px] text-muted hover:text-text hover:border-accent transition-colors"
+                      onClick={() => scrollTo(id)}
                     >
                       {label}
                     </button>
                   ))}
                   <button
-                    className="col-span-2 min-h-[48px] rounded-lg border border-accent bg-accent text-bg font-bold text-sm"
+                    className="col-span-2 min-h-[48px] rounded-lg border border-accent bg-accent text-bg font-bold text-[15px]"
                     onClick={() => scrollTo('contact')}
                   >
                     Contact
                   </button>
                 </div>
-                <div className="pt-3 border-t border-border">
-                  <p className="mb-2 text-xs text-muted uppercase tracking-wider">Follow</p>
+                <div className="pt-6 border-t border-border">
+                  <p className="mb-3 text-xs text-muted uppercase tracking-wider">Follow</p>
                   <div className="flex gap-3">
                     {SOCIALS.map((s) => (
                       <a

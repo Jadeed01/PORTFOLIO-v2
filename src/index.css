@@ -15,6 +15,9 @@
   --radius-photo: 200px 200px 16px 16px;
 
   --font-sans: "Lato", sans-serif;
+
+  --spacing-section-mobile: 64px;
+  --spacing-section-desktop: 96px;
 }
 
 html {
@@ -33,3 +36,9 @@ body {
   outline-offset: 2px;
 }
 
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
