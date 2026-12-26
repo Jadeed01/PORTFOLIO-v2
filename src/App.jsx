@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { projects } from './data/projects';
 import NavLink from './components/NavLink.jsx';
@@ -36,25 +36,26 @@ const experience = [
   { title: 'Education', body: 'NCE completed. Currently on a degree programme.' },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: reduced ? 0 : 0.12 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: reduced ? 0 : 20 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: reduced ? 0 : 0.5 },
-  },
-};
-
 export default function App() {
   const reduced = useReducedMotion();
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: { staggerChildren: reduced ? 0 : 0.12 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: reduced ? 0 : 20 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: reduced ? 0 : 0.5 },
+    },
+  };
+
   const [status, setStatus] = useState('idle');
   const [formError, setFormError] = useState('');
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
