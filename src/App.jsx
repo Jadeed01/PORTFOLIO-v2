@@ -1,15 +1,16 @@
 import { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { FaGithub, FaLinkedin, FaTwitter, FaInstagram } from 'react-icons/fa';
 import { projects } from './data/projects';
 import NavLink from './components/NavLink.jsx';
 import Placeholder from './components/Placeholder.jsx';
 import photo from './assets/my-picture.jpg';
 
 const SOCIALS = [
-  { label: 'GitHub', url: 'https://github.com/Jadeed01' },
-  { label: 'LinkedIn', url: 'https://linkedin.com/in/badmus-habeebullah-29860930b' },
-  { label: 'X', url: 'https://x.com/jadeed04' },
-  { label: 'Instagram', url: 'https://instagram.com/jadeed_012' },
+  { label: 'GitHub', url: 'https://github.com/Jadeed01', icon: FaGithub },
+  { label: 'LinkedIn', url: 'https://linkedin.com/in/badmus-habeebullah-29860930b', icon: FaLinkedin },
+  { label: 'X', url: 'https://x.com/jadeed04', icon: FaTwitter },
+  { label: 'Instagram', url: 'https://instagram.com/jadeed_012', icon: FaInstagram },
 ];
 
 const BTN_PRIMARY =
@@ -55,7 +56,6 @@ export default function App() {
     const key = import.meta.env.VITE_WEB3FORMS_KEY;
     if (!key) {
       const url = `mailto:habeebullahbadmus@gmail.com?subject=Portfolio contact from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message)}%0A%0AFrom: ${formData.email}`;
-      setStatus('success');
       window.location.href = url;
       return;
     }
@@ -250,7 +250,7 @@ export default function App() {
                 initial={{ opacity: 0, y: 24 }}
                 viewport={{ once: true, margin: '-100px' }}
                 whileHover={reduced ? {} : { y: -6 }}
-                className={`${CARD} flex flex-col`}
+                className={`${CARD} p-[22px] flex flex-col`}
               >
                 <h3 className="text-[20px] font-medium">{s.title}</h3>
                 <p className="mt-2 text-[17px] text-muted leading-[1.6]">{s.body}</p>
@@ -347,7 +347,7 @@ export default function App() {
                 whileInView={{ y: [24, 0], opacity: [0, 1], transition: { duration: 0.6 } }}
                 initial={{ opacity: 0, y: 24 }}
                 viewport={{ once: true, margin: '-100px' }}
-                className={CARD}
+                className={`${CARD} p-[22px]`}
               >
                 <h3 className="text-[20px] font-medium">{e.title}</h3>
                 <p className="mt-2 text-[17px] text-muted leading-[1.6]">{e.body}</p>
@@ -479,9 +479,7 @@ export default function App() {
                 rel="noopener noreferrer"
                 className="w-8 h-8 rounded-lg border border-input flex items-center justify-center text-muted hover:text-accent hover:border-accent transition-colors"
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M4 7h16M4 12h16M4 17h16" />
-                </svg>
+                <s.icon size={16} stroke={1.5} />
               </a>
             ))}
           </div>
@@ -501,7 +499,7 @@ function CountUp({ value, static: isStatic }) {
       t += 1;
       setDisplay(Math.min(t, value));
       if (t >= value) clearInterval(timer);
-    }, 16);
+    }, 120);
     return () => clearInterval(timer);
   }, [value, isStatic]);
 
