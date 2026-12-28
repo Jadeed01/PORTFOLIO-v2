@@ -107,7 +107,7 @@ export default function App() {
     <div className="bg-bg text-text min-h-screen selection:bg-accent selection:text-bg">
       <NavLink />
 
-      <main className="container pt-[80px] pb-[96px] space-y-[48px] md:space-y-[64px]">
+      <main className="container pt-[80px] pb-[96px] space-y-[64px] md:space-y-[88px]">
         {/* Hero */}
         <section id="hero" className="space-y-[96px] md:space-y-[128px]">
           <motion.div
@@ -342,7 +342,7 @@ export default function App() {
           >
             <h2 className="text-[32px] md:text-[42px] font-medium tracking-tight text-text">Experience and education</h2>
           </motion.div>
-          <div className="grid gap-[24px] md:gap-[32px] grid-cols-1 md:grid-cols-3">
+          <div className="grid gap-[24px] md:gap-[32px] grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
             {experience.map((e) => (
               <motion.article
                 key={e.title}
@@ -371,7 +371,7 @@ export default function App() {
             whileInView={{ y: [24, 0], opacity: [0, 1], transition: { duration: 0.6 } }}
             initial={{ opacity: 0, y: 24 }}
             viewport={{ once: true, margin: '-100px' }}
-            className="grid gap-[24px] md:gap-[40px] grid-cols-1 lg:grid-cols-2"
+            className="grid gap-[24px] md:gap-[40px] grid-cols-1 md:grid-cols-2"
           >
             <form onSubmit={handleSubmit} className="flex flex-col gap-[24px]">
               <div className="flex flex-col gap-3">
