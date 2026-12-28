@@ -5,3 +5,9 @@ dist
 build
 *.log
 .DS_Store
+*.png
+*.jpg
+*.jpeg
+pw-check.cjs
+pw-shot.cjs
+.claude

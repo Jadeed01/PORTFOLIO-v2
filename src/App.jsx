@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaTwitter, FaInstagram } from 'react-icons/fa';
+import CountUp from './components/CountUp.jsx';
+import DigitRoll from './components/DigitRoll.jsx';
 import { projects } from './data/projects';
 import NavLink from './components/NavLink.jsx';
 import Placeholder from './components/Placeholder.jsx';
@@ -105,7 +107,7 @@ export default function App() {
     <div className="bg-bg text-text min-h-screen selection:bg-accent selection:text-bg">
       <NavLink />
 
-      <main className="container pt-[64px] pb-[96px]">
+      <main className="container pt-[80px] pb-[96px] space-y-[48px] md:space-y-[64px]">
         {/* Hero */}
         <section id="hero" className="space-y-[96px] md:space-y-[128px]">
           <motion.div
@@ -124,7 +126,7 @@ export default function App() {
             <div className="space-y-[20px] md:space-y-[24px] order-3 md:order-1">
               {stats.map((s) => (
                 <div key={s.label} className="border-b border-border pb-[14px] last:border-0">
-                  <CountUp value={s.value} static={s.static} />
+                  {s.static ? <DigitRoll value={s.value} /> : <CountUp value={s.value} />}
                   <div className="text-[14px] text-muted">{s.label}</div>
                 </div>
               ))}
@@ -179,19 +181,19 @@ export default function App() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0, transition: { duration: reduced ? 0 : 0.8, delay: 0.4 } }}
-                className="mt-6 flex flex-wrap gap-1 text-[16px] text-muted"
+                className="mt-6 flex flex-wrap items-center gap-4 text-[16px] text-muted"
               >
-                {SOCIALS.map((s, i) => (
-                  <span key={s.label} className={i > 0 ? 'mx-1' : ''}>
-                    <a
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted hover:text-accent transition-colors underline-offset-2 hover:underline"
-                    >
-                      {s.label}
-                    </a>
-                  </span>
+                {SOCIALS.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-muted hover:text-accent transition-colors"
+                  >
+                    <s.icon size={18} />
+                    {s.label}
+                  </a>
                 ))}
               </motion.div>
             </div>
@@ -489,19 +491,3 @@ export default function App() {
   );
 }
 
-function CountUp({ value, static: isStatic }) {
-  const [display, setDisplay] = useState(isStatic ? value : 0);
-
-  useEffect(() => {
-    if (isStatic) return;
-    let t = 0;
-    const timer = setInterval(() => {
-      t += 1;
-      setDisplay(Math.min(t, value));
-      if (t >= value) clearInterval(timer);
-    }, 120);
-    return () => clearInterval(timer);
-  }, [value, isStatic]);
-
-  return <div className="text-[28px] md:text-[40px] font-black text-text">{display}</div>;
-}

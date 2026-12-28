@@ -17,7 +17,7 @@ const SOCIALS = [
   { label: 'Instagram', url: 'https://instagram.com/jadeed_012', icon: FaInstagram },
 ];
 
-const BTN = 'min-h-[48px] px-6 rounded-lg border border-accent bg-accent text-bg font-bold text-[15px] flex items-center gap-2';
+const BTN = 'px-4 py-1.5 rounded-lg border border-accent bg-accent text-bg font-bold text-[14px] flex items-center gap-2';
 
 export default function NavLink() {
   const [open, setOpen] = useState(false);
@@ -30,9 +30,9 @@ export default function NavLink() {
 
   return (
     <>
-      <nav id="nav" className="fixed top-0 left-0 z-50 w-full bg-bg/80 backdrop-blur-md border-b border-border" aria-label="Main navigation">
+      <nav id="nav" className="fixed top-0 left-0 z-[100] w-full bg-bg/95 backdrop-blur-md border-b border-border" aria-label="Main navigation">
         <div className="container">
-          <div className="flex h-16 items-center justify-between">
+          <div className="flex h-14 items-center justify-between">
             <a
               href="#"
               className="font-black text-[22px] text-text"
